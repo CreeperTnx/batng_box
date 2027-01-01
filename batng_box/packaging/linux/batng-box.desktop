@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=batng_box
+Name[zh_CN]=batng 工具箱
+GenericName=Toolbox
+GenericName[zh_CN]=工具箱
+Comment=Encryption, translation, AI agent, GitHub and offline model training
+Comment[zh_CN]=加密解密、离线翻译、AI Agent、GitHub 管理与模型训练
+Exec=batng_box
+Icon=batng-box
+Terminal=false
+Categories=Utility;Development;Security;
+Keywords=crypto;translate;ai;github;ml;
+StartupNotify=true
+StartupWMClass=batng_box

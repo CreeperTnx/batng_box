@@ -1,0 +1,12 @@
+/workspace/batng_box/build/CMakeFiles/batng_box.dir
+/workspace/batng_box/build/CMakeFiles/batng_box_other_files.dir
+/workspace/batng_box/build/CMakeFiles/package.dir
+/workspace/batng_box/build/CMakeFiles/package_source.dir
+/workspace/batng_box/build/CMakeFiles/edit_cache.dir
+/workspace/batng_box/build/CMakeFiles/rebuild_cache.dir
+/workspace/batng_box/build/CMakeFiles/list_install_components.dir
+/workspace/batng_box/build/CMakeFiles/install.dir
+/workspace/batng_box/build/CMakeFiles/install/local.dir
+/workspace/batng_box/build/CMakeFiles/install/strip.dir
+/workspace/batng_box/build/CMakeFiles/batng_box_autogen_timestamp_deps.dir
+/workspace/batng_box/build/CMakeFiles/batng_box_autogen.dir
