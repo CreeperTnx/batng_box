@@ -106,7 +106,7 @@ void LossChart::paintEvent(QPaintEvent *)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
 
-    const QRectF area = rect().adjusted(0.5, 0.5, -0.5, -0.5);
+    const QRectF area = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
     p.setPen(QPen(Theme::border(), 1));
     p.setBrush(QColor(0x0f, 0x16, 0x21));
     p.drawRoundedRect(area, 12, 12);

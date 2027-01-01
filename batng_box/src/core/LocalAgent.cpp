@@ -220,16 +220,6 @@ QString stripPrefix(QString s, const QStringList &prefixes)
     return s;
 }
 
-QString stripSuffix(QString s, const QStringList &suffixes)
-{
-    s = s.trimmed();
-    for (const QString &x : suffixes) {
-        if (s.endsWith(x, Qt::CaseInsensitive))
-            s = s.left(s.size() - x.size()).trimmed();
-    }
-    return s;
-}
-
 } // namespace
 
 LocalAgent::LocalAgent(Translator *translator) : translator_(translator)

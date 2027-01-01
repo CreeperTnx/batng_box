@@ -136,3 +136,14 @@ else()
 endif()
 
 include(CPack)
+
+# macOS 兼容：Qt 官方二进制包的 WrapOpenGL 会引用新版 Xcode SDK 已移除的 AGL 框架，
+# 这里把它从链接接口中剔除（本项目并不直接使用 AGL）。
+if(APPLE AND TARGET WrapOpenGL::WrapOpenGL)
+    get_target_property(_bbx_wrap_opengl_libs WrapOpenGL::WrapOpenGL INTERFACE_LINK_LIBRARIES)
+    if(_bbx_wrap_opengl_libs)
+        list(FILTER _bbx_wrap_opengl_libs EXCLUDE REGEX "AGL")
+        set_target_properties(WrapOpenGL::WrapOpenGL
+            PROPERTIES INTERFACE_LINK_LIBRARIES "${_bbx_wrap_opengl_libs}")
+    endif()
+endif()
