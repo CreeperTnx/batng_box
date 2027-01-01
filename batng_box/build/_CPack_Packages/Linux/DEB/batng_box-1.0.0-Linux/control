@@ -1,0 +1,10 @@
+Architecture: amd64
+Depends: libc6, libstdc++6, libqt6core6 (>= 6.2), libqt6gui6 (>= 6.2), libqt6widgets6 (>= 6.2), libqt6network6 (>= 6.2), libqt6concurrent6 (>= 6.2)
+Description: batng_box - 加密 / 翻译 / AI Agent / GitHub / 离线模型训练 工具箱
+Maintainer: batng <batng@example.com>
+Package: batng_box
+Priority: optional
+Section: utils
+Version: 1.0.0
+Installed-Size: 831
+

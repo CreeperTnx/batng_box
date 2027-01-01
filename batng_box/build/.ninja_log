@@ -61,3 +61,11 @@
 3	22	1798814228469765691	/workspace/batng_box/build/batng_box_autogen/mocs_compilation.cpp	988c2170c8faab9a
 22	2009	1798814230455795845	CMakeFiles/batng_box.dir/src/ui/pages/TrainPage.cpp.o	d23529f3d3d6728b
 2009	2242	1798814230685799338	batng_box	bfec64f3a3765838
+2	148	1798814321465091655	batng_box_autogen/timestamp	988c2170c8faab9a
+2	148	1798814321465091655	batng_box_autogen/mocs_compilation.cpp	988c2170c8faab9a
+2	148	1798814321465091655	/workspace/batng_box/build/batng_box_autogen/timestamp	988c2170c8faab9a
+2	148	1798814321465091655	/workspace/batng_box/build/batng_box_autogen/mocs_compilation.cpp	988c2170c8faab9a
+148	2573	1798814323895130825	CMakeFiles/batng_box.dir/src/ui/MainWindow.cpp.o	f0466d7c275dd49b
+148	2871	1798814324193135628	CMakeFiles/batng_box.dir/batng_box_autogen/mocs_compilation.cpp.o	c67d2504ffeaeb6
+148	3058	1798814324381138659	CMakeFiles/batng_box.dir/src/main.cpp.o	b905c4e1793d1349
+3058	3289	1798814324609142334	batng_box	bfec64f3a3765838
