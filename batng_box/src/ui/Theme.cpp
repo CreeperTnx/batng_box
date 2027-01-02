@@ -3,7 +3,6 @@
 #include <QApplication>
 #include <QFile>
 #include <QFont>
-#include <QLinearGradient>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPalette>
@@ -169,15 +168,13 @@ QPixmap appPixmap(int size)
     p.setRenderHint(QPainter::Antialiasing, true);
     const qreal radius = px * 0.235;
 
-    QLinearGradient grad(0, 0, px, px);
-    grad.setColorAt(0.0, QColor(0x35, 0xb0, 0xff));
-    grad.setColorAt(1.0, QColor(0x6a, 0x5c, 0xff));
+    // 纯色平涂，不使用渐变
     p.setPen(Qt::NoPen);
-    p.setBrush(grad);
+    p.setBrush(accent());
     p.drawRoundedRect(QRectF(0, 0, px, px), radius, radius);
 
     p.scale(px / 24.0, px / 24.0);
-    paintGlyph(p, QStringLiteral("crypto"), QColor(0x08, 0x13, 0x1f));
+    paintGlyph(p, QStringLiteral("crypto"), QColor(0xff, 0xff, 0xff));
     p.end();
     return pm;
 }
@@ -204,16 +201,16 @@ void apply(QApplication &app)
     QPalette pal = app.palette();
     pal.setColor(QPalette::Window, bg());
     pal.setColor(QPalette::WindowText, text());
-    pal.setColor(QPalette::Base, QColor(0x0f, 0x16, 0x21));
-    pal.setColor(QPalette::AlternateBase, panel());
+    pal.setColor(QPalette::Base, base());
+    pal.setColor(QPalette::AlternateBase, bg());
     pal.setColor(QPalette::Text, text());
-    pal.setColor(QPalette::Button, QColor(0x1c, 0x25, 0x34));
+    pal.setColor(QPalette::Button, panel());
     pal.setColor(QPalette::ButtonText, text());
     pal.setColor(QPalette::Highlight, accent());
-    pal.setColor(QPalette::HighlightedText, QColor(0x08, 0x13, 0x1f));
+    pal.setColor(QPalette::HighlightedText, QColor(0xff, 0xff, 0xff));
     pal.setColor(QPalette::ToolTipBase, panel());
     pal.setColor(QPalette::ToolTipText, text());
-    pal.setColor(QPalette::PlaceholderText, QColor(0x6d, 0x7c, 0x94));
+    pal.setColor(QPalette::PlaceholderText, QColor(0x8f, 0xa9, 0xcd));
     app.setPalette(pal);
 
     QFile qss(QStringLiteral(":/style/app.qss"));

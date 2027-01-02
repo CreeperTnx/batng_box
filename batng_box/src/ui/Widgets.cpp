@@ -108,12 +108,12 @@ void LossChart::paintEvent(QPaintEvent *)
 
     const QRectF area = QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5);
     p.setPen(QPen(Theme::border(), 1));
-    p.setBrush(QColor(0x0f, 0x16, 0x21));
+    p.setBrush(Theme::base());
     p.drawRoundedRect(area, 12, 12);
 
     const QRectF plot = area.adjusted(44, 26, -18, -28);
 
-    p.setPen(QPen(QColor(0x1e, 0x29, 0x38), 1, Qt::DashLine));
+    p.setPen(QPen(Theme::border(), 1, Qt::DashLine));
     for (int i = 0; i <= 4; ++i) {
         const double y = plot.top() + plot.height() * i / 4.0;
         p.drawLine(QPointF(plot.left(), y), QPointF(plot.right(), y));

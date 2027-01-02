@@ -356,7 +356,7 @@ build batng_box_autogen/timestamp batng_box_autogen/mocs_compilation.cpp | ${cma
 #############################################
 # Phony custom command for CMakeFiles/batng_box_autogen_timestamp_deps
 
-build CMakeFiles/batng_box_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/batng_box_autogen_timestamp_deps: phony /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2 /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Concurrent.so.6.4.2 /usr/lib/qt6/libexec/uic /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.4.2
+build CMakeFiles/batng_box_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/batng_box_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2 /usr/lib/qt6/libexec/uic /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Concurrent.so.6.4.2
 
 
 #############################################

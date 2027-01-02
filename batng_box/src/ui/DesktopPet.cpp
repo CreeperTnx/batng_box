@@ -7,7 +7,6 @@
 #include <QContextMenuEvent>
 #include <QCursor>
 #include <QGuiApplication>
-#include <QLinearGradient>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
@@ -82,10 +81,7 @@ void DesktopPet::paintEvent(QPaintEvent *)
     const double cx = width() / 2.0;
     const double baseY = height() - 20 * s + bob;
 
-    // 地面阴影
-    p.setPen(Qt::NoPen);
-    p.setBrush(QColor(0, 0, 0, 70));
-    p.drawEllipse(QPointF(cx, height() - 12 * s), 46 * s, 9 * s);
+    // 地面上不放阴影，保持纯平观感
 
     const QRectF bodyRect(cx - 46 * s, baseY - 78 * s, 92 * s, 78 * s);
 
@@ -98,12 +94,9 @@ void DesktopPet::paintEvent(QPaintEvent *)
                  cx + 54 * s, baseY - 72 * s + wag);
     p.drawPath(tail);
 
-    // 耳朵
+    // 耳朵（纯色平涂）
     p.setPen(Qt::NoPen);
-    QLinearGradient earGrad(cx, bodyRect.top() - 22 * s, cx, bodyRect.top());
-    earGrad.setColorAt(0.0, Theme::violet());
-    earGrad.setColorAt(1.0, Theme::accent());
-    p.setBrush(earGrad);
+    p.setBrush(Theme::violet());
     QPainterPath ears;
     ears.moveTo(cx - 34 * s, bodyRect.top() + 12 * s);
     ears.lineTo(cx - 30 * s, bodyRect.top() - 22 * s);
@@ -115,11 +108,8 @@ void DesktopPet::paintEvent(QPaintEvent *)
     ears.closeSubpath();
     p.drawPath(ears);
 
-    // 身体
-    QLinearGradient bodyGrad(bodyRect.topLeft(), bodyRect.bottomRight());
-    bodyGrad.setColorAt(0.0, QColor(0x5a, 0xcb, 0xff));
-    bodyGrad.setColorAt(1.0, QColor(0x7a, 0x6c, 0xff));
-    p.setBrush(bodyGrad);
+    // 身体（纯色平涂，无渐变）
+    p.setBrush(QColor(0x7a, 0xb2, 0xf3));
     QPainterPath body;
     body.addRoundedRect(bodyRect, 44 * s, 40 * s);
     p.drawPath(body);
