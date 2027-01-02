@@ -64,6 +64,7 @@ qt_add_resources(batng_box "bbx_assets"
     FILES
         resources/style/app.qss
         resources/dict/zh_en.json
+        resources/icons/app-256.png
 )
 
 target_include_directories(batng_box PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)

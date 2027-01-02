@@ -160,6 +160,15 @@ QIcon icon(const QString &kind, const QColor &color, int size)
 QPixmap appPixmap(int size)
 {
     const int px = qMax(16, size);
+
+    // 优先使用打包进来的图标资源，资源缺失时回落到现场绘制的备用图标
+    static const QPixmap embedded(QStringLiteral(":/icons/app-256.png"));
+    if (!embedded.isNull()) {
+        QPixmap pm = embedded.scaled(px, px, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        pm.setDevicePixelRatio(1.0);
+        return pm;
+    }
+
     QPixmap pm(px, px);
     pm.setDevicePixelRatio(1.0);
     pm.fill(Qt::transparent);

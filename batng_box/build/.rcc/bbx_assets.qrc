@@ -2,6 +2,7 @@
   <qresource prefix="/">
     <file alias="style/app.qss">/workspace/batng_box/resources/style/app.qss</file>
     <file alias="dict/zh_en.json">/workspace/batng_box/resources/dict/zh_en.json</file>
+    <file alias="icons/app-256.png">/workspace/batng_box/resources/icons/app-256.png</file>
   </qresource>
 </RCC>
 
