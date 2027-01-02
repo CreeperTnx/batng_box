@@ -72,4 +72,8 @@ scripts/         三平台构建脚本与图标生成脚本
 
 ## 许可
 
-BSD 2-Clause，见 [LICENSE](LICENSE)。
+MIT License + NO CLAUDE 附加条款，见 [LICENSE](LICENSE)。
+
+- 主体为 MIT：可自由使用、修改、分发、商用，保留版权与许可声明即可。
+- NO CLAUDE 附加条款：不得将本项目用于训练／微调／蒸馏 Claude 系列模型，也不得让 Claude、Claude Code、Claude Agent 等 Anthropic 智能体读取、修改、生成或打包本项目代码。
+- 两者冲突时以附加条款为准。

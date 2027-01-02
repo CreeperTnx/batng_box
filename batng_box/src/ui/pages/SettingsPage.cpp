@@ -377,8 +377,9 @@ QWidget *SettingsPage::buildData()
     lay->addWidget(Widgets::section(QStringLiteral("关于"), card));
     lay->addWidget(Widgets::hint(
         QStringLiteral("batng_box %1 · C++17 / Qt 6 桌面工具箱\n"
-                       "模块：加密解密、离线翻译、AI Agent、GitHub 管理、模型训练、桌面宠物\n"
-                       "本地优先：除 GitHub 与在线大模型外，所有功能均离线运行。")
+                       "模块：加密解密、离线翻译、AI Agent、GitHub 管理、模型训练、桌面宠物、软件更新\n"
+                       "本地优先：除 GitHub 与在线大模型外，所有功能均离线运行。\n"
+                       "许可：MIT License + NO CLAUDE 附加条款")
             .arg(QCoreApplication::applicationVersion()),
         card));
     return card;

@@ -71,7 +71,10 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/doc/batng_box" TYPE FILE FILES "/workspace/batng_box/README.md")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/doc/batng_box" TYPE FILE FILES
+    "/workspace/batng_box/README.md"
+    "/workspace/batng_box/LICENSE"
+    )
 endif()
 
 if(CMAKE_INSTALL_COMPONENT)

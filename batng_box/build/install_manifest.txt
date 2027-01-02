@@ -2,3 +2,4 @@
 /workspace/batng_box/build/_CPack_Packages/Linux/TGZ/batng_box-1.0.0-Linux/share/applications/batng-box.desktop
 /workspace/batng_box/build/_CPack_Packages/Linux/TGZ/batng_box-1.0.0-Linux/share/icons/hicolor/256x256/apps/batng-box.png
 /workspace/batng_box/build/_CPack_Packages/Linux/TGZ/batng_box-1.0.0-Linux/share/doc/batng_box/README.md
+/workspace/batng_box/build/_CPack_Packages/Linux/TGZ/batng_box-1.0.0-Linux/share/doc/batng_box/LICENSE

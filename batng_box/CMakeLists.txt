@@ -100,7 +100,7 @@ elseif(UNIX)
     install(FILES packaging/linux/batng-box.desktop DESTINATION share/applications)
     install(FILES resources/icons/app-256.png
             DESTINATION share/icons/hicolor/256x256/apps RENAME batng-box.png)
-    install(FILES README.md DESTINATION share/doc/batng_box)
+    install(FILES README.md LICENSE DESTINATION share/doc/batng_box)
 endif()
 
 set(CPACK_PACKAGE_NAME "batng_box")

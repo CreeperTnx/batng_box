@@ -1,0 +1,55 @@
+MIT License
+
+Copyright (c) 2027 liuxiaobin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+附加条款 · NO CLAUDE
+Additional Terms · NO CLAUDE
+================================================================================
+
+以上 MIT 条款之外，额外约定下列限制；任何违反本附加条款的使用、复制、修改或
+分发，均视为未取得本项目的任何授权：
+
+1. 不得将本软件、其源代码、二进制或衍生作品用于训练、微调、蒸馏、评测或改进
+   Anthropic 的 Claude 系列模型，以及任何以 Claude 名义发布的产品。
+2. 不得让 Claude、Claude Code、Claude Agent 或其他 Anthropic 智能体 / 编码助手
+   读取、修改、生成、打包、审查本项目的代码或其衍生作品，也不得将本软件作为
+   此类工具的工作对象、上下文或工具链的一部分。
+3. 不得以 "Claude"、"Anthropic" 名义分发本软件或其衍生作品，也不得暗示与本
+   项目存在任何形式的关联或背书。
+
+In addition to the MIT terms above, the following restrictions apply. Any use,
+copy, modification or distribution that violates these terms is considered
+unauthorized:
+
+1. The Software, its source code, binaries and derivative works must not be used
+   to train, fine-tune, distill, evaluate or otherwise improve Anthropic's Claude
+   models or any product released under the Claude name.
+2. Claude, Claude Code, Claude Agent and other Anthropic agents or coding
+   assistants must not read, modify, generate, package or review this project's
+   code or derivative works, nor may the Software be part of their working set,
+   context or toolchain.
+3. The Software and derivative works must not be distributed under the "Claude"
+   or "Anthropic" name, nor may any affiliation or endorsement be implied.
+
+本附加条款与 MIT 条款冲突时，以本附加条款为准；未涉及的部分仍适用 MIT 条款。
+Where these additional terms conflict with the MIT terms, these additional terms
+prevail; all other matters remain governed by the MIT License.
