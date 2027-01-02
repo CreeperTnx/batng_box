@@ -2,6 +2,7 @@
 
 #include "core/Crypto.h"
 #include "core/Settings.h"
+#include "core/Updater.h"
 #include "ui/Theme.h"
 #include "ui/Widgets.h"
 
@@ -10,11 +11,13 @@
 #include <QDesktopServices>
 #include <QDoubleSpinBox>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
+#include <QProgressBar>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QShowEvent>
@@ -24,6 +27,8 @@
 
 SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 {
+    updater_ = new Updater(this);
+
     auto *outer = new QVBoxLayout(this);
     outer->setContentsMargins(30, 24, 30, 18);
     outer->setSpacing(14);
@@ -42,6 +47,7 @@ SettingsPage::SettingsPage(QWidget *parent) : QWidget(parent)
 
     lay->addWidget(buildGeneral());
     lay->addWidget(buildAi());
+    lay->addWidget(buildUpdate());
     lay->addWidget(buildSecurity());
     lay->addWidget(buildData());
     lay->addStretch(1);
@@ -144,6 +150,148 @@ QWidget *SettingsPage::buildAi()
     return card;
 }
 
+QWidget *SettingsPage::buildUpdate()
+{
+    auto *card = Widgets::card(this);
+    auto *lay = new QVBoxLayout(card);
+    lay->setContentsMargins(18, 16, 18, 16);
+    lay->setSpacing(12);
+
+    lay->addWidget(Widgets::section(QStringLiteral("软件更新"), card));
+
+    auto *versionRow = new QHBoxLayout();
+    versionRow->addWidget(new QLabel(QStringLiteral("当前版本 v%1").arg(Updater::currentVersion()), card));
+    updateStatus_ = Widgets::hint(QStringLiteral("尚未检查"), card);
+    versionRow->addWidget(updateStatus_, 1);
+    lay->addLayout(versionRow);
+
+    auto *repoRow = new QHBoxLayout();
+    repoRow->addWidget(new QLabel(QStringLiteral("更新仓库"), card));
+    updateRepo_ = new QLineEdit(Settings::updateRepo(), card);
+    updateRepo_->setPlaceholderText(QStringLiteral("owner/repo，例如 octocat/Hello-World"));
+    repoRow->addWidget(updateRepo_, 1);
+    lay->addLayout(repoRow);
+
+    autoCheck_ = new QCheckBox(QStringLiteral("启动时自动检查更新"), card);
+    autoCheck_->setChecked(Settings::autoCheckUpdate());
+    lay->addWidget(autoCheck_);
+
+    auto *btnRow = new QHBoxLayout();
+    updateButton_ = new QPushButton(QStringLiteral("检查更新"), card);
+    updateButton_->setObjectName(QStringLiteral("primary"));
+    downloadButton_ = new QPushButton(QStringLiteral("下载更新包"), card);
+    downloadButton_->setEnabled(false);
+    btnRow->addWidget(updateButton_);
+    btnRow->addWidget(downloadButton_);
+    btnRow->addStretch(1);
+    lay->addLayout(btnRow);
+
+    updateProgress_ = new QProgressBar(card);
+    updateProgress_->setRange(0, 100);
+    updateProgress_->setValue(0);
+    updateProgress_->setVisible(false);
+    lay->addWidget(updateProgress_);
+
+    lay->addWidget(Widgets::hint(
+        QStringLiteral("从 GitHub Release 读取最新版本；检测到新版后可下载对应平台安装包到「下载」目录，安装需手动完成。"),
+        card));
+
+    connect(updateButton_, &QPushButton::clicked, this, &SettingsPage::checkForUpdate);
+    connect(downloadButton_, &QPushButton::clicked, this, &SettingsPage::downloadUpdate);
+    connect(autoCheck_, &QCheckBox::toggled, this,
+            [](bool on) { Settings::setAutoCheckUpdate(on); });
+    connect(updateRepo_, &QLineEdit::editingFinished, this,
+            [this]() { Settings::setUpdateRepo(updateRepo_->text().trimmed()); });
+
+    connect(updater_, &Updater::checking, this, [this]() {
+        updateStatus_->setText(QStringLiteral("正在检查…"));
+        updateButton_->setEnabled(false);
+    });
+    connect(updater_, &Updater::updateAvailable, this,
+            [this](const QString &version, const QString &notes, const QString &page,
+                   const QString &assetName, const QString &assetUrl, qint64) {
+                updateButton_->setEnabled(true);
+                assetName_ = assetName;
+                assetUrl_ = assetUrl;
+                releasePage_ = page;
+                if (assetUrl_.isEmpty()) {
+                    updateStatus_->setText(
+                        QStringLiteral("发现新版本 v%1，本平台暂无预置安装包").arg(version));
+                    downloadButton_->setText(QStringLiteral("打开发布页"));
+                } else {
+                    updateStatus_->setText(QStringLiteral("发现新版本 v%1（当前 v%2）")
+                                               .arg(version, Updater::currentVersion()));
+                    downloadButton_->setText(QStringLiteral("下载更新包"));
+                }
+                downloadButton_->setEnabled(true);
+                if (!notes.trimmed().isEmpty())
+                    updateStatus_->setToolTip(notes.left(1500));
+            });
+    connect(updater_, &Updater::upToDate, this, [this](const QString &version) {
+        updateButton_->setEnabled(true);
+        downloadButton_->setEnabled(false);
+        assetUrl_.clear();
+        updateStatus_->setText(QStringLiteral("已是最新版本 v%1").arg(version));
+    });
+    connect(updater_, &Updater::failed, this, [this](const QString &message) {
+        updateButton_->setEnabled(true);
+        updateStatus_->setText(message);
+    });
+    connect(updater_, &Updater::downloadProgress, this, [this](qint64 got, qint64 total) {
+        updateProgress_->setVisible(true);
+        if (total > 0)
+            updateProgress_->setValue(int(got * 100 / total));
+        updateStatus_->setText(QStringLiteral("正在下载 %1 / %2 MB")
+                                   .arg(got / 1048576.0, 0, 'f', 1)
+                                   .arg(total > 0 ? QString::number(total / 1048576.0, 'f', 1)
+                                                  : QStringLiteral("?")));
+    });
+    connect(updater_, &Updater::downloadFinished, this, [this](const QString &path) {
+        updateProgress_->setVisible(false);
+        updateButton_->setEnabled(true);
+        updateStatus_->setText(QStringLiteral("已下载：%1").arg(path));
+        if (QMessageBox::question(this, QStringLiteral("下载完成"),
+                                  QStringLiteral("更新包已保存到：\n%1\n\n是否打开所在文件夹？").arg(path)) ==
+            QMessageBox::Yes) {
+            QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(path).absolutePath()));
+        }
+    });
+    connect(updater_, &Updater::downloadFailed, this, [this](const QString &message) {
+        updateProgress_->setVisible(false);
+        updateButton_->setEnabled(true);
+        downloadButton_->setEnabled(true);
+        updateStatus_->setText(message);
+    });
+
+    return card;
+}
+
+void SettingsPage::checkForUpdate()
+{
+    const QString repo = updateRepo_->text().trimmed();
+    if (repo.isEmpty()) {
+        updateStatus_->setText(QStringLiteral("请先填写更新仓库（owner/repo）"));
+        return;
+    }
+    Settings::setUpdateRepo(repo);
+    updater_->setToken(Settings::githubToken());
+    updater_->check(repo);
+}
+
+void SettingsPage::downloadUpdate()
+{
+    if (assetUrl_.isEmpty()) {
+        if (!releasePage_.isEmpty())
+            QDesktopServices::openUrl(QUrl(releasePage_));
+        return;
+    }
+    downloadButton_->setEnabled(false);
+    updateProgress_->setVisible(true);
+    updateProgress_->setValue(0);
+    updater_->setToken(Settings::githubToken());
+    updater_->download(assetUrl_, assetName_);
+}
+
 QWidget *SettingsPage::buildSecurity()
 {
     auto *card = Widgets::card(this);
@@ -212,6 +360,11 @@ QWidget *SettingsPage::buildData()
         dictPath_->clear();
         petToggle_->setChecked(false);
         iterations_->setValue(120000);
+        updateRepo_->clear();
+        autoCheck_->setChecked(true);
+        updateStatus_->setText(QStringLiteral("尚未检查"));
+        downloadButton_->setEnabled(false);
+        assetUrl_.clear();
         emit petSettingsChanged();
         aiStatus_->setText(QStringLiteral("已重置"));
     });

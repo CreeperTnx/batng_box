@@ -44,6 +44,12 @@ void setGithubToken(const QString &token);
 QString githubUser();
 void setGithubUser(const QString &user);
 
+QString updateRepo();
+void setUpdateRepo(const QString &repo);
+
+bool autoCheckUpdate();
+void setAutoCheckUpdate(bool on);
+
 QString lastModelPath();
 void setLastModelPath(const QString &path);
 

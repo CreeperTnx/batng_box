@@ -1,6 +1,7 @@
 #include "ui/MainWindow.h"
 
 #include "core/Settings.h"
+#include "core/Updater.h"
 #include "ui/DesktopPet.h"
 #include "ui/Theme.h"
 #include "ui/Widgets.h"
@@ -19,8 +20,12 @@
 #include <QMenu>
 #include <QPushButton>
 #include <QStackedWidget>
+#include <QStatusBar>
 #include <QSystemTrayIcon>
+#include <QTimer>
+#include <QUrl>
 #include <QVBoxLayout>
+#include <QDesktopServices>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
@@ -31,6 +36,29 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     buildUi();
     setupTray();
     applyPetSettings();
+
+    // 启动时静默检查更新（可在设置页关闭，未填写更新仓库时跳过）
+    const QString repo = Settings::updateRepo().trimmed();
+    if (Settings::autoCheckUpdate() && !repo.isEmpty()) {
+        auto *updater = new Updater(this);
+        updater->setToken(Settings::githubToken());
+        connect(updater, &Updater::updateAvailable, this,
+                [this](const QString &version, const QString &, const QString &page,
+                       const QString &, const QString &, qint64) {
+                    releasePage_ = page;
+                    const QString text = QStringLiteral("发现新版本 v%1，可在「设置 → 软件更新」中下载").arg(version);
+                    statusBar()->showMessage(text, 20000);
+                    if (tray_ && tray_->isVisible())
+                        tray_->showMessage(QStringLiteral("batng_box 有新版本"), text,
+                                           QSystemTrayIcon::Information, 8000);
+                });
+        QTimer::singleShot(1500, updater, [updater, repo]() { updater->check(repo); });
+    }
+
+    connect(tray_, &QSystemTrayIcon::messageClicked, this, [this]() {
+        if (!releasePage_.isEmpty())
+            QDesktopServices::openUrl(QUrl(releasePage_));
+    });
 }
 
 MainWindow::~MainWindow() = default;

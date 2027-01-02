@@ -2,6 +2,7 @@
 #include "core/Crypto.h"
 #include "core/Mlp.h"
 #include "core/Translator.h"
+#include "core/Updater.h"
 #include "ui/MainWindow.h"
 #include "ui/Theme.h"
 
@@ -159,6 +160,18 @@ int runSelfTest()
         ModelBundle reloaded;
         QString error;
         check(QStringLiteral("模型序列化往返"), reloaded.fromJson(saved, &error), error);
+    }
+
+    // 6. 版本号比较（更新检查）
+    {
+        check(QStringLiteral("版本比较：1.0.1 > 1.0.0"), Updater::isNewer(QStringLiteral("1.0.1"), QStringLiteral("1.0.0")));
+        check(QStringLiteral("版本比较：v2.0 标签识别"),
+              Updater::isNewer(QStringLiteral("v2.0"), QStringLiteral("1.9.9")));
+        check(QStringLiteral("版本比较：同版本不算更新"),
+              !Updater::isNewer(QStringLiteral("1.0.0"), QStringLiteral("1.0.0")) &&
+                  !Updater::isNewer(QStringLiteral("v1.0.0-beta"), QStringLiteral("1.0.0")));
+        check(QStringLiteral("版本比较：旧版本不提示"),
+              !Updater::isNewer(QStringLiteral("0.9.9"), QStringLiteral("1.0.0")));
     }
 
     std::printf("----------------\n%s\n", gFailures == 0 ? "全部通过" : "存在失败项");

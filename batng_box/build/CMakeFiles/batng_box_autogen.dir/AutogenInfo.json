@@ -232,6 +232,12 @@
 			null
 		],
 		[
+			"/workspace/batng_box/src/core/Updater.h",
+			"MU",
+			"PRMOGMWJPH/moc_Updater.cpp",
+			null
+		],
+		[
 			"/workspace/batng_box/src/ui/DesktopPet.h",
 			"MU",
 			"YPKJ5OE7LN/moc_DesktopPet.cpp",
@@ -370,6 +376,7 @@
 		[ "/workspace/batng_box/src/core/Mlp.cpp", "MU", null ],
 		[ "/workspace/batng_box/src/core/Settings.cpp", "MU", null ],
 		[ "/workspace/batng_box/src/core/Translator.cpp", "MU", null ],
+		[ "/workspace/batng_box/src/core/Updater.cpp", "MU", null ],
 		[ "/workspace/batng_box/src/main.cpp", "MU", null ],
 		[ "/workspace/batng_box/src/ui/DesktopPet.cpp", "MU", null ],
 		[ "/workspace/batng_box/src/ui/MainWindow.cpp", "MU", null ],

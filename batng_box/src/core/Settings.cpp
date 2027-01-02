@@ -25,6 +25,8 @@ const QString kAiTemp = QStringLiteral("ai/temperature");
 const QString kAiPrompt = QStringLiteral("ai/systemPrompt");
 const QString kGhToken = QStringLiteral("github/token");
 const QString kGhUser = QStringLiteral("github/user");
+const QString kUpdateRepo = QStringLiteral("update/repo");
+const QString kUpdateAuto = QStringLiteral("update/autoCheck");
 const QString kLastModel = QStringLiteral("train/lastModelPath");
 
 } // namespace
@@ -186,9 +188,32 @@ void setGithubUser(const QString &user)
     s.setValue(kGhUser, user);
 }
 
-QString lastModelPath()
+QString updateRepo()
 {
     QSettings s = store();
+    return s.value(kUpdateRepo).toString();
+}
+
+void setUpdateRepo(const QString &repo)
+{
+    QSettings s = store();
+    s.setValue(kUpdateRepo, repo);
+}
+
+bool autoCheckUpdate()
+{
+    QSettings s = store();
+    return s.value(kUpdateAuto, true).toBool();
+}
+
+void setAutoCheckUpdate(bool on)
+{
+    QSettings s = store();
+    s.setValue(kUpdateAuto, on);
+}
+
+QString lastModelPath()
+{    QSettings s = store();
     return s.value(kLastModel).toString();
 }
 

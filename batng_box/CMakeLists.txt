@@ -30,6 +30,8 @@ set(BBX_SOURCES
     src/core/GitHubClient.cpp
     src/core/LocalAgent.h
     src/core/LocalAgent.cpp
+    src/core/Updater.h
+    src/core/Updater.cpp
     src/core/Settings.h
     src/core/Settings.cpp
     src/ui/Theme.h

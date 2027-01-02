@@ -2,6 +2,7 @@
 #include "PRMOGMWJPH/moc_GitHubClient.cpp"
 #include "PRMOGMWJPH/moc_LocalAgent.cpp"
 #include "PRMOGMWJPH/moc_Mlp.cpp"
+#include "PRMOGMWJPH/moc_Updater.cpp"
 #include "YPKJ5OE7LN/moc_DesktopPet.cpp"
 #include "YPKJ5OE7LN/moc_MainWindow.cpp"
 #include "YPKJ5OE7LN/moc_Widgets.cpp"

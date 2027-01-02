@@ -36,4 +36,5 @@ private:
     DesktopPet *pet_ = nullptr;
     QSystemTrayIcon *tray_ = nullptr;
     QAction *petAction_ = nullptr;
+    QString releasePage_;
 };
